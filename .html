@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT. Putra Riau Pratama - Distributor Bahan Bangunan Terpercaya</title>
+    <meta name="description" content="PT. Putra Riau Pratama - Distributor Material Konstruksi Berkualitas untuk Provinsi Riau. 15+ Tahun Pengalaman, 500+ Proyek, Harga Kompetitif.">
+    <meta name="keywords" content="bahan bangunan, distributor, Riau, konstruksi, semen, cat, besi, keramik, car care">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-medium: #1e293b;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --accent-light: #fbbf24;
+            --light-gray: #f1f5f9;
+            --text-gray: #64748b;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow-x: hidden;
+            max-width: 100vw;
+            width: 100%;
+            position: relative;
+        }
+        
+        /* Prevent horizontal scroll on all containers */
+        .container {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hover);
+        }
+        
+        /* Hero Section Gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 138, 0.9) 100%);
+        }
+        
+        /* Particle Background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        .float-animation {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* Pulse Animation */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+            }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Glassmorphism Effect */
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Gradient Borders */
+        .gradient-border {
+            position: relative;
+        }
+        
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 0.5rem;
+            padding: 2px;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+        
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* Card Hover Effects */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Form Floating Labels */
+        .floating-label-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .floating-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: var(--text-gray);
+            transition: all 0.2s ease;
+            pointer-events: none;
+        }
+        
+        .form-input:focus ~ .floating-label,
+        .form-input:not(:placeholder-shown) ~ .floating-label {
+            top: -0.5rem;
+            left: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--accent);
+            background: white;
+            padding: 0 0.25rem;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 10px;
+        }
+        
+        .scroll-indicator::before {
+            content: '';
+            width: 6px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 3px;
+            animation: scrollDown 2s infinite;
+        }
+        
+        @keyframes scrollDown {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+        }
+        
+        /* Timeline Connector Lines */
+        .timeline-connector {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            z-index: -1;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .timeline-connector {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6285271614040?text=Halo%20PT.%20Putra%20Riau%20Pratama,%20saya%20ingin%20konsultasi%20tentang%20bahan%20bangunan" 
+       target="_blank" 
+       class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-12 h-12 md:w-14 md:h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110">
+        <i class="fab fa-whatsapp text-white text-xl md:text-2xl"></i>
+    </a>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-20 right-4 md:bottom-24 md:right-6 z-50 w-10 h-10 md:w-12 md:h-12 bg-slate-800 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 opacity-0 invisible">
+        <i class="fas fa-chevron-up text-white text-base md:text-xl"></i>
+    </button>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-white/90 backdrop-blur-sm border-b border-gray-200">
+        <div class="container mx-auto px-3 md:px-4 py-2 md:py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-gradient-to-br from-slate-800 to-amber-500 flex items-center justify-center mr-2 md:mr-3">
+                    <span class="text-white font-bold text-sm md:text-base">PRP</span>
+                </div>
+                <span class="text-base md:text-xl font-bold text-slate-800">Putra Riau Pratama</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex space-x-8">
+                <a href="#hero" class="text-slate-700 hover:text-amber-500 font-medium transition">Beranda</a>
+                <a href="#about" class="text-slate-700 hover:text-amber-500 font-medium transition">Tentang Kami</a>
+                <a href="#products" class="text-slate-700 hover:text-amber-500 font-medium transition">Produk</a>
+                <a href="#advantages" class="text-slate-700 hover:text-amber-500 font-medium transition">Keunggulan</a>
+                <a href="#contact" class="text-slate-700 hover:text-amber-500 font-medium transition">Kontak</a>
+            </div>
+            
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="tel:07617871107" class="text-slate-700 hover:text-amber-500 font-medium transition">
+                    <i class="fas fa-phone mr-2"></i>(0761) 7871107
+                </a>
+                <a href="#contact" class="bg-amber-500 hover:bg-amber-600 text-white font-medium px-4 py-2 rounded-lg transition duration-300">
+                    Konsultasi Gratis
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuButton" class="lg:hidden text-slate-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden bg-white border-t border-gray-200 py-3 px-3 hidden">
+            <div class="flex flex-col space-y-2">
+                <a href="#hero" class="text-slate-700 hover:text-amber-500 font-medium transition py-2 text-sm">Beranda</a>
+                <a href="#about" class="text-slate-700 hover:text-amber-500 font-medium transition py-2 text-sm">Tentang Kami</a>
+                <a href="#products" class="text-slate-700 hover:text-amber-500 font-medium transition py-2 text-sm">Produk</a>
+                <a href="#advantages" class="text-slate-700 hover:text-amber-500 font-medium transition py-2 text-sm">Keunggulan</a>
+                <a href="#contact" class="text-slate-700 hover:text-amber-500 font-medium transition py-2 text-sm">Kontak</a>
+                <div class="pt-3 border-t border-gray-200">
+                    <a href="tel:07617871107" class="block text-slate-700 hover:text-amber-500 font-medium transition py-2 text-sm">
+                        <i class="fas fa-phone mr-2"></i>(0761) 7871107
+                    </a>
+                    <a href="#contact" class="block bg-amber-500 hover:bg-amber-600 text-white font-medium px-4 py-2.5 rounded-lg transition duration-300 text-center mt-2 text-sm">
+                        Konsultasi Gratis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center relative overflow-hidden bg-slate-900">
+        <!-- Particle Background -->
+        <div id="particles-js"></div>
+        
+        <!-- Content -->
+        <div class="container mx-auto px-4 md:px-6 py-16 md:py-20 z-10">
+            <div class="flex flex-col lg:flex-row items-center">
+                <!-- Left Content -->
+                <div class="lg:w-1/2 mb-10 lg:mb-0" data-aos="fade-right">
+                    <div class="mb-6 md:mb-8">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-gradient-to-br from-slate-800 to-amber-500 flex items-center justify-center mb-4 md:mb-6">
+                            <span class="text-white text-xl md:text-2xl font-bold">PRP</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 md:mb-4 leading-tight">
+                            Solusi Bahan Bangunan <span class="text-amber-400">Terpercaya</span>
+                        </h1>
+                        <p class="text-base md:text-lg lg:text-xl text-slate-300 mb-4 md:mb-6">
+                            Distributor Material Konstruksi Berkualitas untuk Provinsi Riau
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6 md:mb-8">
+                            <div class="bg-slate-800/60 backdrop-blur-sm border border-slate-700 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-white text-sm md:text-base">
+                                <span class="font-bold text-amber-400">15+ Tahun</span> Pengalaman
+                            </div>
+                            <div class="bg-slate-800/60 backdrop-blur-sm border border-slate-700 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-white text-sm md:text-base">
+                                <span class="font-bold text-amber-400">500+</span> Proyek
+                            </div>
+                            <div class="bg-slate-800/60 backdrop-blur-sm border border-slate-700 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-white text-sm md:text-base">
+                                <span class="font-bold text-amber-400">Harga</span> Kompetitif
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 md:gap-4 mb-6 md:mb-10">
+                        <a href="https://wa.me/6285271614040?text=Halo%20PT.%20Putra%20Riau%20Pratama,%20saya%20ingin%20konsultasi%20gratis%20tentang%20bahan%20bangunan" 
+                           target="_blank" 
+                           class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-3 md:px-6 md:py-4 rounded-lg transition duration-300 flex items-center justify-center pulse-animation text-sm md:text-base">
+                            <i class="fab fa-whatsapp text-lg md:text-xl mr-2 md:mr-3"></i>
+                            Konsultasi Gratis
+                        </a>
+                        <a href="#products" 
+                           class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-bold px-5 py-3 md:px-6 md:py-4 rounded-lg transition duration-300 flex items-center justify-center text-sm md:text-base">
+                            <i class="fas fa-boxes mr-2 md:mr-3"></i>
+                            Lihat Katalog Produk
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3 md:gap-6">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-amber-500/20 flex items-center justify-center mr-2 md:mr-3">
+                                <i class="fas fa-shield-alt text-amber-400 text-sm md:text-base"></i>
+                            </div>
+                            <span class="text-white text-sm md:text-base">Garansi Kualitas</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-amber-500/20 flex items-center justify-center mr-2 md:mr-3">
+                                <i class="fas fa-shipping-fast text-amber-400 text-sm md:text-base"></i>
+                            </div>
+                            <span class="text-white text-sm md:text-base">Pengiriman Cepat</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-amber-500/20 flex items-center justify-center mr-2 md:mr-3">
+                                <i class="fas fa-warehouse text-amber-400 text-sm md:text-base"></i>
+                            </div>
+                            <span class="text-white text-sm md:text-base">Stok Lengkap</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content -->
+                <div class="lg:w-1/2 relative">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-amber-500/20 to-slate-900/50 rounded-3xl blur-xl"></div>
+                        
+                        <!-- Floating Product Cards -->
+                        <div class="relative z-10 grid grid-cols-2 md:flex md:flex-wrap justify-center gap-3 md:gap-6">
+                            <div class="glassmorphism rounded-xl md:rounded-2xl p-4 md:p-6 w-full md:w-40 float-animation" style="animation-delay: 0s;">
+                                <div class="w-12 h-12 md:w-16 md:h-16 rounded-lg md:rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-2 md:mb-4">
+                                    <i class="fas fa-paint-roller text-white text-lg md:text-2xl"></i>
+                                </div>
+                                <h3 class="text-white font-bold text-center text-xs md:text-base">Cat & Finishing</h3>
+                            </div>
+                            
+                            <div class="glassmorphism rounded-xl md:rounded-2xl p-4 md:p-6 w-full md:w-40 float-animation" style="animation-delay: 1s;">
+                                <div class="w-12 h-12 md:w-16 md:h-16 rounded-lg md:rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center mx-auto mb-2 md:mb-4">
+                                    <i class="fas fa-cubes text-white text-lg md:text-2xl"></i>
+                                </div>
+                                <h3 class="text-white font-bold text-center text-xs md:text-base">Semen & Agregat</h3>
+                            </div>
+                            
+                            <div class="glassmorphism rounded-xl md:rounded-2xl p-4 md:p-6 w-full md:w-40 float-animation" style="animation-delay: 2s;">
+                                <div class="w-12 h-12 md:w-16 md:h-16 rounded-lg md:rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-2 md:mb-4">
+                                    <i class="fas fa-industry text-white text-lg md:text-2xl"></i>
+                                </div>
+                                <h3 class="text-white font-bold text-center text-xs md:text-base">Besi & Baja</h3>
+                            </div>
+                            
+                            <div class="glassmorphism rounded-xl md:rounded-2xl p-4 md:p-6 w-full md:w-40 float-animation" style="animation-delay: 0.5s;">
+                                <div class="w-12 h-12 md:w-16 md:h-16 rounded-lg md:rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center mx-auto mb-2 md:mb-4">
+                                    <i class="fas fa-border-style text-white text-lg md:text-2xl"></i>
+                                </div>
+                                <h3 class="text-white font-bold text-center text-xs md:text-base">Keramik & Lantai</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator"></div>
+    </section>
+    
+    <!-- Statistics Bar -->
+    <section class="py-3 md:py-8 bg-gradient-to-r from-slate-800 to-slate-900 z-30 shadow-lg overflow-hidden">
+        <div class="w-full px-2 md:px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-1 md:gap-6 max-w-full">
+                <div class="text-center px-0.5">
+                    <div class="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold text-amber-400 mb-0.5 md:mb-2" id="yearsCounter">0</div>
+                    <p class="text-white font-medium text-[9px] sm:text-[10px] md:text-sm lg:text-base leading-tight">Tahun<br/>Pengalaman</p>
+                </div>
+                
+                <div class="text-center px-0.5">
+                    <div class="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold text-amber-400 mb-0.5 md:mb-2" id="projectsCounter">0</div>
+                    <p class="text-white font-medium text-[9px] sm:text-[10px] md:text-sm lg:text-base leading-tight">Proyek<br/>Selesai</p>
+                </div>
+                
+                <div class="text-center px-0.5">
+                    <div class="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold text-amber-400 mb-0.5 md:mb-2" id="brandsCounter">0</div>
+                    <p class="text-white font-medium text-[9px] sm:text-[10px] md:text-sm lg:text-base leading-tight">Brand<br/>Partner</p>
+                </div>
+                
+                <div class="text-center px-0.5">
+                    <div class="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold text-amber-400 mb-0.5 md:mb-2">24/7</div>
+                    <p class="text-white font-medium text-[9px] sm:text-[10px] md:text-sm lg:text-base leading-tight">Customer<br/>Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Us -->
+    <section id="about" class="py-8 md:py-16 lg:py-24 bg-white overflow-hidden">
+        <div class="w-full px-3 md:px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-6 md:gap-12 max-w-7xl mx-auto">
+                <!-- Left Visual -->
+                <div class="w-full lg:w-2/5" data-aos="fade-right">
+                    <div class="relative">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl">
+                            <div class="h-48 md:h-64 lg:h-80 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center">
+                                <i class="fas fa-warehouse text-white text-4xl md:text-6xl"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Small Gallery Grid -->
+                        <div class="grid grid-cols-2 gap-2 md:gap-4 mt-4 md:mt-6">
+                            <div class="h-20 md:h-24 lg:h-32 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg md:rounded-xl flex items-center justify-center">
+                                <i class="fas fa-truck-loading text-white text-xl md:text-2xl lg:text-3xl"></i>
+                            </div>
+                            <div class="h-20 md:h-24 lg:h-32 bg-gradient-to-br from-slate-700 to-slate-900 rounded-lg md:rounded-xl flex items-center justify-center">
+                                <i class="fas fa-cubes text-white text-xl md:text-2xl lg:text-3xl"></i>
+                            </div>
+                            <div class="h-20 md:h-24 lg:h-32 bg-gradient-to-br from-slate-700 to-slate-900 rounded-lg md:rounded-xl flex items-center justify-center">
+                                <i class="fas fa-users text-white text-xl md:text-2xl lg:text-3xl"></i>
+                            </div>
+                            <div class="h-20 md:h-24 lg:h-32 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg md:rounded-xl flex items-center justify-center">
+                                <i class="fas fa-boxes text-white text-xl md:text-2xl lg:text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content -->
+                <div class="w-full lg:w-3/5" data-aos="fade-left">
+                    <h2 class="text-lg md:text-2xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-6">Mengapa Memilih Kami?</h2>
+                    <p class="text-xs md:text-base lg:text-lg text-slate-600 mb-4 md:mb-8 leading-relaxed">
+                        PT. Putra Riau Pratama telah menjadi mitra terpercaya dalam penyediaan bahan bangunan berkualitas di Provinsi Riau selama lebih dari 15 tahun. Kami berkomitmen untuk memberikan solusi material konstruksi terbaik dengan layanan profesional, harga kompetitif, dan jaminan kualitas produk.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 gap-3 md:gap-6">
+                        <div class="bg-white p-3 md:p-6 rounded-lg md:rounded-xl shadow-md border border-slate-100">
+                            <div class="flex items-start gap-2 md:gap-4">
+                                <div class="w-8 h-8 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-award text-amber-600 text-sm md:text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-slate-800 text-xs md:text-base lg:text-lg">Distributor Resmi Brand Ternama</h3>
+                                    <p class="text-slate-600 mt-1 text-[10px] md:text-sm lg:text-base">Partner resmi dengan brand ternama dan jaminan keaslian produk.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-3 md:p-6 rounded-lg md:rounded-xl shadow-md border border-slate-100">
+                            <div class="flex items-start gap-2 md:gap-4">
+                                <div class="w-8 h-8 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-boxes text-amber-600 text-sm md:text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-slate-800 text-xs md:text-base lg:text-lg">Stok Lengkap & Selalu Tersedia</h3>
+                                    <p class="text-slate-600 mt-1 text-[10px] md:text-sm lg:text-base">Gudang luas dengan stok lengkap siap kirim ke seluruh Riau.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-3 md:p-6 rounded-lg md:rounded-xl shadow-md border border-slate-100">
+                            <div class="flex items-start gap-2 md:gap-4">
+                                <div class="w-8 h-8 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-shipping-fast text-amber-600 text-sm md:text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-slate-800 text-xs md:text-base lg:text-lg">Pengiriman Ke Seluruh Riau</h3>
+                                    <p class="text-slate-600 mt-1 text-[10px] md:text-sm lg:text-base">Armada pengiriman sendiri untuk layanan cepat dan terpercaya.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-3 md:p-6 rounded-lg md:rounded-xl shadow-md border border-slate-100">
+                            <div class="flex items-start gap-2 md:gap-4">
+                                <div class="w-8 h-8 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-tags text-amber-600 text-sm md:text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-slate-800 text-xs md:text-base lg:text-lg">Harga Distributor Terbaik</h3>
+                                    <p class="text-slate-600 mt-1 text-[10px] md:text-sm lg:text-base">Harga kompetitif dengan kualitas terjamin untuk semua proyek.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products & Services -->
+    <section id="products" class="py-10 md:py-16 lg:py-24 bg-slate-50 overflow-hidden">
+        <div class="container mx-auto px-3 md:px-6 max-w-full">
+            <div class="text-center mb-8 md:mb-12" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-4">Produk & Layanan Kami</h2>
+                <p class="text-base md:text-lg text-slate-600 max-w-3xl mx-auto px-4">Kami menyediakan berbagai macam material konstruksi berkualitas untuk memenuhi kebutuhan proyek Anda.</p>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8 md:mb-12" data-aos="fade-up">
+                <button class="product-tab active px-3 md:px-5 py-2 md:py-3 rounded-lg font-medium bg-amber-500 text-white text-xs md:text-base" data-tab="all">
+                    Semua Produk
+                </button>
+                <button class="product-tab px-3 md:px-5 py-2 md:py-3 rounded-lg font-medium bg-white text-slate-700 hover:bg-slate-100 text-xs md:text-base" data-tab="semen">
+                    Semen & Agregat
+                </button>
+                <button class="product-tab px-3 md:px-5 py-2 md:py-3 rounded-lg font-medium bg-white text-slate-700 hover:bg-slate-100 text-xs md:text-base" data-tab="cat">
+                    Cat & Finishing
+                </button>
+                <button class="product-tab px-3 md:px-5 py-2 md:py-3 rounded-lg font-medium bg-white text-slate-700 hover:bg-slate-100 text-xs md:text-base" data-tab="besi">
+                    Besi & Baja
+                </button>
+                <button class="product-tab px-3 md:px-5 py-2 md:py-3 rounded-lg font-medium bg-white text-slate-700 hover:bg-slate-100 text-xs md:text-base" data-tab="keramik">
+                    Keramik & Lantai
+                </button>
+                <button class="product-tab px-3 md:px-5 py-2 md:py-3 rounded-lg font-medium bg-white text-slate-700 hover:bg-slate-100 text-xs md:text-base" data-tab="car-care">
+                    Car Care
+                </button>
+            </div>
+            
+            <!-- Product Grid -->
+            <div class="product-grid">
+                <!-- All Products (Shown by default) -->
+                <div class="product-category active" id="all">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Product Cards will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Other categories will be shown/hidden by JavaScript -->
+                <div class="product-category" id="semen" style="display: none;">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="product-category" id="cat" style="display: none;">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="product-category" id="besi" style="display: none;">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="product-category" id="keramik" style="display: none;">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="product-category" id="car-care" style="display: none;">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Competitive Advantages -->
+    <section id="advantages" class="py-10 md:py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-8 md:mb-12" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-4">Keunggulan Kompetitif Kami</h2>
+                <p class="text-base md:text-lg text-slate-600 max-w-3xl mx-auto px-4">Inilah yang membuat kami menjadi pilihan utama untuk bahan bangunan di Riau.</p>
+            </div>
+            
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6" data-aos="fade-up">
+                <!-- Large Card -->
+                <div class="md:col-span-2 gradient-border card-hover bg-gradient-to-br from-slate-800 to-slate-900 p-6 md:p-8 rounded-2xl shadow-xl">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-amber-500/20 flex items-center justify-center mb-4 md:mb-0 md:mr-6">
+                            <i class="fas fa-industry text-amber-400 text-2xl md:text-3xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-white mb-2 md:mb-3 text-center md:text-left">Distributor Resmi & Terpercaya</h3>
+                            <p class="text-slate-300 text-sm md:text-base text-center md:text-left">Partner resmi brand ternama dengan jaminan keaslian produk dan sertifikasi lengkap untuk semua material.</p>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 md:gap-4 mt-4 md:mt-6">
+                                <div class="bg-slate-700/50 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-white text-xs md:text-base">Holcim</div>
+                                <div class="bg-slate-700/50 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-white text-xs md:text-base">Tiga Roda</div>
+                                <div class="bg-slate-700/50 rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-white text-xs md:text-base">Semen Padang</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Medium Card 1 -->
+                <div class="gradient-border card-hover bg-white p-5 md:p-6 rounded-2xl shadow-md">
+                    <div class="w-12 h-12 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-amber-100 to-amber-300 flex items-center justify-center mb-4 md:mb-6">
+                        <i class="fas fa-gem text-amber-700 text-xl md:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2 md:mb-3">Kualitas Terjamin</h3>
+                    <p class="text-slate-600 text-sm md:text-base">Produk original dengan sertifikat kualitas, memastikan keamanan dan daya tahan untuk setiap proyek.</p>
+                </div>
+                
+                <!-- Medium Card 2 -->
+                <div class="gradient-border card-hover bg-white p-5 md:p-6 rounded-2xl shadow-md">
+                    <div class="w-12 h-12 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-amber-100 to-amber-300 flex items-center justify-center mb-4 md:mb-6">
+                        <i class="fas fa-tags text-amber-700 text-xl md:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2 md:mb-3">Harga Kompetitif</h3>
+                    <p class="text-slate-600 text-sm md:text-base">Harga distributor langsung tanpa perantara, memberikan nilai terbaik untuk kontraktor dan retail.</p>
+                </div>
+                
+                <!-- Medium Card 3 -->
+                <div class="gradient-border card-hover bg-white p-5 md:p-6 rounded-2xl shadow-md">
+                    <div class="w-12 h-12 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-amber-100 to-amber-300 flex items-center justify-center mb-4 md:mb-6">
+                        <i class="fas fa-shipping-fast text-amber-700 text-xl md:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2 md:mb-3">Distribusi Luas</h3>
+                    <p class="text-slate-600 text-sm md:text-base">Coverage seluruh Provinsi Riau dengan armada pengiriman sendiri untuk layanan tepat waktu.</p>
+                </div>
+                
+                <!-- Small Card 1 -->
+                <div class="gradient-border card-hover bg-white p-4 md:p-6 rounded-2xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center mr-3 md:mr-4">
+                            <i class="fas fa-bolt text-amber-600 text-sm md:text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm md:text-base">Stok Selalu Ready</h3>
+                            <p class="text-slate-600 text-xs md:text-sm mt-1">Gudang luas dengan stok lengkap</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Small Card 2 -->
+                <div class="gradient-border card-hover bg-white p-4 md:p-6 rounded-2xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center mr-3 md:mr-4">
+                            <i class="fas fa-handshake text-amber-600 text-sm md:text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm md:text-base">Pelayanan Profesional</h3>
+                            <p class="text-slate-600 text-xs md:text-sm mt-1">Tim ahli siap membantu kebutuhan Anda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Clients & Partners -->
+    <section class="py-10 md:py-16 lg:py-20 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-8 md:mb-12" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-4">Dipercaya Oleh Ratusan Perusahaan</h2>
+                <p class="text-base md:text-lg text-slate-600 max-w-3xl mx-auto px-4">Kami bekerja sama dengan brand ternama dan dipercaya oleh pelanggan di seluruh Riau.</p>
+            </div>
+            
+            <!-- Logo Carousel -->
+            <div class="marquee-container py-4" data-aos="fade-up">
+                <div class="marquee-content flex items-center space-x-6 md:space-x-12">
+                    <!-- Logos (duplicated for seamless loop) -->
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">HOLCIM</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">TIGA RODA</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">SEMEN PADANG</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">MU</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">DULUX</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">NIPPON</span>
+                    </div>
+                    
+                    <!-- Duplicate for seamless loop -->
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">HOLCIM</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">TIGA RODA</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">SEMEN PADANG</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">MU</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">DULUX</span>
+                    </div>
+                    <div class="flex items-center justify-center w-32 md:w-48 h-16 md:h-24 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300">
+                        <span class="text-lg md:text-2xl font-bold text-slate-700">NIPPON</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Order Process -->
+    <section class="py-10 md:py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-10 md:mb-16" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-4">Proses Pemesanan Mudah</h2>
+                <p class="text-base md:text-lg text-slate-600 max-w-3xl mx-auto px-4">Hanya 4 langkah sederhana untuk mendapatkan material bangunan berkualitas.</p>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="relative" data-aos="fade-up">
+                <!-- Connector Line -->
+                <div class="timeline-connector hidden lg:block"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                    <!-- Step 1 -->
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-4 md:mb-6 shadow-lg">
+                            <span class="text-white text-xl md:text-2xl font-bold">1</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2 md:mb-3">Konsultasi</h3>
+                            <p class="text-slate-600 text-sm md:text-base">Hubungi kami via WhatsApp/Telepon untuk konsultasi kebutuhan material.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-4 md:mb-6 shadow-lg">
+                            <span class="text-white text-xl md:text-2xl font-bold">2</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2 md:mb-3">Penawaran</h3>
+                            <p class="text-slate-600 text-sm md:text-base">Dapatkan quotation terbaik dengan harga distributor langsung.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-4 md:mb-6 shadow-lg">
+                            <span class="text-white text-xl md:text-2xl font-bold">3</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2 md:mb-3">Pemesanan</h3>
+                            <p class="text-slate-600 text-sm md:text-base">Konfirmasi order dan lakukan pembayaran dengan mudah.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-4 md:mb-6 shadow-lg">
+                            <span class="text-white text-xl md:text-2xl font-bold">4</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2 md:mb-3">Pengiriman</h3>
+                            <p class="text-slate-600 text-sm md:text-base">Terima produk di lokasi Anda dengan cepat dan aman.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10 md:mt-16">
+                <a href="https://wa.me/6285271614040?text=Halo%20PT.%20Putra%20Riau%20Pratama,%20saya%20ingin%20konsultasi%20dan%20penawaran%20harga%20untuk%20proyek%20saya" 
+                   target="_blank" 
+                   class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold px-6 py-3 md:px-8 md:py-4 rounded-lg transition duration-300 inline-flex items-center text-sm md:text-base">
+                    <i class="fab fa-whatsapp text-lg md:text-xl mr-2 md:mr-3"></i>
+                    Konsultasi & Dapatkan Penawaran
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="py-10 md:py-16 lg:py-24 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-8 md:mb-12" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-4">Apa Kata Klien Kami?</h2>
+                <p class="text-base md:text-lg text-slate-600 max-w-3xl mx-auto px-4">Testimoni dari kontraktor, developer, dan toko retail yang telah menjadi mitra kami.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8" data-aos="fade-up">
+                <!-- Testimonial 1 -->
+                <div class="gradient-border card-hover bg-white p-6 md:p-8 rounded-2xl shadow-md">
+                    <div class="flex items-center mb-4 md:mb-6">
+                        <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center mr-3 md:mr-4">
+                            <span class="text-white text-base md:text-xl font-bold">AB</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Ahmad Budiman</h4>
+                            <p class="text-slate-600 text-xs md:text-sm">Kontraktor</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-3 md:mb-4">
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                    </div>
+                    <p class="text-slate-600 italic text-sm md:text-base">"PT. Putra Riau Pratama selalu memberikan harga terbaik dengan kualitas terjamin. Stok lengkap dan pengiriman tepat waktu sangat membantu kelancaran proyek kami."</p>
+                    <div class="mt-4 md:mt-6 pt-4 md:pt-6 border-t border-slate-200">
+                        <p class="text-slate-700 font-medium text-sm md:text-base">Proyek Apartemen Pekanbaru</p>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="gradient-border card-hover bg-white p-6 md:p-8 rounded-2xl shadow-md">
+                    <div class="flex items-center mb-4 md:mb-6">
+                        <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center mr-3 md:mr-4">
+                            <span class="text-white text-base md:text-xl font-bold">SR</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Sari Ratnasari</h4>
+                            <p class="text-slate-600 text-xs md:text-sm">Developer Perumahan</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-3 md:mb-4">
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                    </div>
+                    <p class="text-slate-600 italic text-sm md:text-base">"Kerjasama dengan PT. Putra Riau Pratama sangat memuaskan. Pelayanan profesional, stok selalu ready, dan pengiriman ke lokasi proyek tepat waktu. Highly recommended!"</p>
+                    <div class="mt-4 md:mt-6 pt-4 md:pt-6 border-t border-slate-200">
+                        <p class="text-slate-700 font-medium text-sm md:text-base">Perumahan Taman Riau Indah</p>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="gradient-border card-hover bg-white p-6 md:p-8 rounded-2xl shadow-md">
+                    <div class="flex items-center mb-4 md:mb-6">
+                        <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center mr-3 md:mr-4">
+                            <span class="text-white text-base md:text-xl font-bold">DW</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Dedi Wijaya</h4>
+                            <p class="text-slate-600 text-xs md:text-sm">Pemilik Toko Bangunan</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-3 md:mb-4">
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                        <i class="fas fa-star text-amber-400 text-sm md:text-base"></i>
+                    </div>
+                    <p class="text-slate-600 italic text-sm md:text-base">"Sebagai reseller, saya sangat puas dengan partnership bersama PT. Putra Riau Pratama. Harga kompetitif, produk berkualitas, dan dukungan penuh untuk bisnis kami."</p>
+                    <div class="mt-4 md:mt-6 pt-4 md:pt-6 border-t border-slate-200">
+                        <p class="text-slate-700 font-medium text-sm md:text-base">Toko Bangunan Sejahtera</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Location & Contact -->
+    <section id="contact" class="py-10 md:py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-8 md:mb-12" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-4">Lokasi & Kontak Kami</h2>
+                <p class="text-base md:text-lg text-slate-600 max-w-3xl mx-auto px-4">Hubungi kami untuk konsultasi dan penawaran terbaik untuk kebutuhan proyek Anda.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8 md:gap-12">
+                <!-- Left: Map & Info -->
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <!-- Map Placeholder -->
+                    <div class="rounded-2xl overflow-hidden shadow-xl mb-6 md:mb-8">
+                        <div class="h-60 md:h-80 bg-gradient-to-br from-slate-800 to-slate-900 flex flex-col items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-white text-4xl md:text-6xl mb-4 md:mb-6"></i>
+                            <p class="text-white text-base md:text-xl font-medium text-center px-4">Jl. Lintas Timur Km. 9 No. 338</p>
+                            <p class="text-slate-300 text-sm md:text-base">Tenayan Raya, Pekanbaru, Riau</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                        <div class="bg-slate-50 p-4 md:p-6 rounded-xl">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center mr-3 md:mr-4 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-amber-600 text-sm md:text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm md:text-base mb-1">Alamat</h3>
+                                    <p class="text-slate-600 text-xs md:text-sm">Jl. Lintas Timur Km. 9 No. 338, Bencah Lesung, Tenayan Raya, Pekanbaru, Riau 28289</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-50 p-4 md:p-6 rounded-xl">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center mr-3 md:mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone text-amber-600 text-sm md:text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm md:text-base mb-1">Telepon</h3>
+                                    <p class="text-slate-600 text-xs md:text-sm">(0761) 7871107</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-50 p-4 md:p-6 rounded-xl">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center mr-3 md:mr-4 flex-shrink-0">
+                                    <i class="fab fa-whatsapp text-amber-600 text-sm md:text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm md:text-base mb-1">WhatsApp</h3>
+                                    <p class="text-slate-600 text-xs md:text-sm">0852 7161 4040</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-50 p-4 md:p-6 rounded-xl">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-amber-100 flex items-center justify-center mr-3 md:mr-4 flex-shrink-0">
+                                    <i class="fas fa-envelope text-amber-600 text-sm md:text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm md:text-base mb-1">Email</h3>
+                                    <p class="text-slate-600 text-xs md:text-sm break-all">putrapratamariau@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Hours -->
+                    <div class="mt-6 md:mt-8 bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl p-5 md:p-6 text-white">
+                        <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">Jam Operasional</h3>
+                        <div class="flex justify-between items-center py-2 md:py-3 border-b border-slate-700/50 text-sm md:text-base">
+                            <span>Senin - Jumat</span>
+                            <span class="font-medium">08.30 - 17.00 WIB</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 md:py-3 border-b border-slate-700/50 text-sm md:text-base">
+                            <span>Sabtu</span>
+                            <span class="font-medium">08.30 - 15.00 WIB</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 md:py-3 text-sm md:text-base">
+                            <span>Minggu</span>
+                            <span class="font-medium">Tutup</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Contact Form -->
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="bg-slate-50 rounded-2xl p-5 md:p-8 shadow-md">
+                        <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-4 md:mb-6">Kirim Pesan kepada Kami</h3>
+                        
+                        <form id="contactForm">
+                            <div class="floating-label-group mb-5 md:mb-6">
+                                <input type="text" id="name" class="form-input w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 md:px-4 md:py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm md:text-base" placeholder=" " required>
+                                <label for="name" class="floating-label text-sm md:text-base">Nama Lengkap</label>
+                            </div>
+                            
+                            <div class="floating-label-group mb-5 md:mb-6">
+                                <input type="tel" id="phone" class="form-input w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 md:px-4 md:py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm md:text-base" placeholder=" " required>
+                                <label for="phone" class="floating-label text-sm md:text-base">Nomor Telepon/WhatsApp</label>
+                            </div>
+                            
+                            <div class="floating-label-group mb-5 md:mb-6">
+                                <input type="email" id="email" class="form-input w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 md:px-4 md:py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm md:text-base" placeholder=" ">
+                                <label for="email" class="floating-label text-sm md:text-base">Email (opsional)</label>
+                            </div>
+                            
+                            <div class="floating-label-group mb-6 md:mb-8">
+                                <textarea id="message" rows="4" class="form-input w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 md:px-4 md:py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm md:text-base" placeholder=" " required></textarea>
+                                <label for="message" class="floating-label text-sm md:text-base">Kebutuhan Anda</label>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold py-3 md:py-4 rounded-lg transition duration-300 flex items-center justify-center text-sm md:text-base">
+                                <span id="submitText">Kirim Pesan</span>
+                                <div id="loadingSpinner" class="hidden ml-3">
+                                    <div class="w-4 h-4 md:w-5 md:h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                </div>
+                            </button>
+                            
+                            <div id="formMessage" class="mt-4 text-center hidden text-sm md:text-base"></div>
+                        </form>
+                        
+                        <div class="mt-6 md:mt-8 pt-6 md:pt-8 border-t border-slate-300">
+                            <h4 class="font-bold text-slate-800 mb-3 md:mb-4 text-sm md:text-base">Ikuti Kami di Media Sosial</h4>
+                            <div class="flex space-x-3 md:space-x-4">
+                                <a href="https://instagram.com/putrariaupratama" target="_blank" class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-white hover:shadow-lg transition duration-300">
+                                    <i class="fab fa-instagram text-base md:text-xl"></i>
+                                </a>
+                                <a href="https://wa.me/6285271614040" target="_blank" class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white hover:shadow-lg transition duration-300">
+                                    <i class="fab fa-whatsapp text-base md:text-xl"></i>
+                                </a>
+                                <a href="mailto:putrapratamariau@gmail.com" class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white hover:shadow-lg transition duration-300">
+                                    <i class="fas fa-envelope text-base md:text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA -->
+    <section class="py-10 md:py-16 lg:py-24 bg-gradient-to-r from-slate-800 to-slate-900">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <div data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 md:mb-6">Siap Memulai Proyek Anda?</h2>
+                <p class="text-base md:text-lg lg:text-xl text-slate-300 mb-6 md:mb-10 max-w-3xl mx-auto px-4">Konsultasikan kebutuhan material bangunan Anda dengan tim ahli kami. Dapatkan penawaran terbaik untuk proyek konstruksi Anda.</p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-3 md:gap-6">
+                    <a href="https://wa.me/6285271614040?text=Halo%20PT.%20Putra%20Riau%20Pratama,%20saya%20siap%20memulai%20proyek%20dan%20ingin%20konsultasi%20lebih%20lanjut" 
+                       target="_blank" 
+                       class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold px-6 py-3 md:px-8 md:py-4 rounded-lg transition duration-300 text-sm md:text-base lg:text-lg inline-flex items-center justify-center">
+                        <i class="fab fa-whatsapp text-lg md:text-xl mr-2 md:mr-3"></i>
+                        Hubungi Kami Sekarang
+                    </a>
+                    
+                    <a href="tel:07617871107" 
+                       class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-bold px-6 py-3 md:px-8 md:py-4 rounded-lg transition duration-300 text-sm md:text-base lg:text-lg inline-flex items-center justify-center">
+                        <i class="fas fa-phone text-lg md:text-xl mr-2 md:mr-3"></i>
+                        (0761) 7871107
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-10 md:pt-16 pb-6 md:pb-8">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
+                <!-- Brand Column -->
+                <div>
+                    <div class="flex items-center mb-4 md:mb-6">
+                        <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-gradient-to-br from-slate-800 to-amber-500 flex items-center justify-center mr-2 md:mr-3">
+                            <span class="text-white font-bold text-sm md:text-base">PRP</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold">PT. Putra Riau Pratama</h3>
+                            <p class="text-slate-400 text-xs md:text-sm">Distributor Bahan Bangunan Terpercaya</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 mb-4 md:mb-6 text-sm md:text-base">Solusi bahan bangunan berkualitas untuk Provinsi Riau sejak 2008.</p>
+                    <div class="flex space-x-3 md:space-x-4">
+                        <a href="https://instagram.com/putrariaupratama" target="_blank" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-slate-800 flex items-center justify-center text-white hover:bg-amber-500 transition duration-300 text-sm md:text-base">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/6285271614040" target="_blank" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-slate-800 flex items-center justify-center text-white hover:bg-amber-500 transition duration-300 text-sm md:text-base">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Products Column -->
+                <div>
+                    <h4 class="text-base md:text-lg font-bold mb-4 md:mb-6">Produk</h4>
+                    <ul class="space-y-2 md:space-y-3">
+                        <li><a href="#products" class="text-slate-400 hover:text-amber-400 transition duration-300 text-sm md:text-base">Semen & Agregat</a></li>
+                        <li><a href="#products" class="text-slate-400 hover:text-amber-400 transition duration-300 text-sm md:text-base">Cat & Finishing</a></li>
+                        <li><a href="#products" class="text-slate-400 hover:text-amber-400 transition duration-300 text-sm md:text-base">Besi & Baja</a></li>
+                        <li><a href="#products" class="text-slate-400 hover:text-amber-400 transition duration-300 text-sm md:text-base">Keramik & Lantai</a></li>
+                        <li><a href="#products" class="text-slate-400 hover:text-amber-400 transition duration-300 text-sm md:text-base">Car Care</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Company Column -->
+                <div>
+                    <h4 class="text-base md:text-lg font-bold mb-4 md:mb-6">Perusahaan</h4>
+                    <ul class="space-y-2 md:space-y-3">
+                        <li><a href="#about" class="text-slate-400 hover:text-amber-400 transition duration-300 text-sm md:text-base">Tentang Kami</a></li>
+                        <li><a href="#advantages" class="text-slate-400 hover:text-amber-400 transition duration-300 text-sm md:text-base">Mengapa Kami</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-amber-400 transition duration-300 text-sm md:text-base">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Column -->
+                <div>
+                    <h4 class="text-base md:text-lg font-bold mb-4 md:mb-6">Kontak</h4>
+                    <ul class="space-y-3 md:space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-amber-400 mt-1 mr-2 md:mr-3 text-sm md:text-base"></i>
+                            <span class="text-slate-400 text-sm md:text-base">Jl. Lintas Timur Km. 9 No. 338, Tenayan Raya, Pekanbaru, Riau</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-amber-400 mr-2 md:mr-3 text-sm md:text-base"></i>
+                            <span class="text-slate-400 text-sm md:text-base">(0761) 7871107</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fab fa-whatsapp text-amber-400 mr-2 md:mr-3 text-sm md:text-base"></i>
+                            <span class="text-slate-400 text-sm md:text-base">0852 7161 4040</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-amber-400 mr-2 md:mr-3 text-sm md:text-base mt-0.5"></i>
+                            <span class="text-slate-400 text-sm md:text-base break-all">putrapratamariau@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="pt-6 md:pt-8 border-t border-slate-800 text-center">
+                <p class="text-slate-500 text-sm md:text-base">© 2026 PT. Putra Riau Pratama. All Rights Reserved.</p>
+                <p class="text-slate-600 text-xs md:text-sm mt-2">Website by <span class="text-amber-400">PRP Team</span></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Product Tabs Functionality
+        const productTabs = document.querySelectorAll('.product-tab');
+        const productCategories = document.querySelectorAll('.product-category');
+        
+        // Product Data
+        const products = {
+            all: [
+                { id: 1, name: 'Cat Tembok Premium', category: 'cat', description: 'Cat tembok interior dan exterior dengan ketahanan tinggi', icon: 'fas fa-paint-roller', color: 'from-amber-500 to-orange-600' },
+                { id: 2, name: 'Semen Holcim & Tiga Roda', category: 'semen', description: 'Semen berkualitas untuk konstruksi bangunan', icon: 'fas fa-cubes', color: 'from-slate-700 to-slate-900' },
+                { id: 3, name: 'Besi Beton SNI', category: 'besi', description: 'Besi beton standar SNI untuk struktur bangunan', icon: 'fas fa-industry', color: 'from-amber-500 to-orange-600' },
+                { id: 4, name: 'Keramik Lantai & Dinding', category: 'keramik', description: 'Keramik berkualitas untuk interior dan exterior', icon: 'fas fa-border-style', color: 'from-slate-700 to-slate-900' },
+                { id: 5, name: 'Produk Perawatan Mobil', category: 'car-care', description: 'Chemical dan polish untuk perawatan kendaraan', icon: 'fas fa-car', color: 'from-amber-500 to-orange-600' },
+                { id: 6, name: 'Pasir & Agregat Berkualitas', category: 'semen', description: 'Material agregat untuk campuran beton', icon: 'fas fa-mountain', color: 'from-slate-700 to-slate-900' },
+                { id: 7, name: 'Cat Semprot Automotive', category: 'cat', description: 'Cat khusus untuk kendaraan bermotor', icon: 'fas fa-spray-can', color: 'from-amber-500 to-orange-600' },
+                { id: 8, name: 'Wiremesh & Rebar', category: 'besi', description: 'Material besi untuk struktur beton bertulang', icon: 'fas fa-th', color: 'from-slate-700 to-slate-900' },
+                { id: 9, name: 'Granit Tile Premium', category: 'keramik', description: 'Granit tile untuk lantai premium', icon: 'fas fa-gem', color: 'from-amber-500 to-orange-600' }
+            ],
+            semen: [
+                { id: 2, name: 'Semen Holcim & Tiga Roda', category: 'semen', description: 'Semen berkualitas untuk konstruksi bangunan', icon: 'fas fa-cubes', color: 'from-slate-700 to-slate-900' },
+                { id: 6, name: 'Pasir & Agregat Berkualitas', category: 'semen', description: 'Material agregat untuk campuran beton', icon: 'fas fa-mountain', color: 'from-slate-700 to-slate-900' },
+                { id: 10, name: 'Instant Mortar', category: 'semen', description: 'Mortar instan untuk pemasangan keramik', icon: 'fas fa-trowel', color: 'from-slate-700 to-slate-900' },
+                { id: 11, name: 'Semen Padang', category: 'semen', description: 'Semen berkualitas dari Semen Padang', icon: 'fas fa-industry', color: 'from-slate-700 to-slate-900' }
+            ],
+            cat: [
+                { id: 1, name: 'Cat Tembok Premium', category: 'cat', description: 'Cat tembok interior dan exterior dengan ketahanan tinggi', icon: 'fas fa-paint-roller', color: 'from-amber-500 to-orange-600' },
+                { id: 7, name: 'Cat Semprot Automotive', category: 'cat', description: 'Cat khusus untuk kendaraan bermotor', icon: 'fas fa-spray-can', color: 'from-amber-500 to-orange-600' },
+                { id: 12, name: 'Peralatan Aplikasi', category: 'cat', description: 'Ku, roller, dan alat aplikasi cat profesional', icon: 'fas fa-brush', color: 'from-amber-500 to-orange-600' }
+            ],
+            besi: [
+                { id: 3, name: 'Besi Beton SNI', category: 'besi', description: 'Besi beton standar SNI untuk struktur bangunan', icon: 'fas fa-industry', color: 'from-amber-500 to-orange-600' },
+                { id: 8, name: 'Wiremesh & Rebar', category: 'besi', description: 'Material besi untuk struktur beton bertulang', icon: 'fas fa-th', color: 'from-slate-700 to-slate-900' },
+                { id: 13, name: 'Profil Baja Ringan', category: 'besi', description: 'Baja ringan untuk konstruksi atap dan partisi', icon: 'fas fa-ruler-combined', color: 'from-amber-500 to-orange-600' }
+            ],
+            keramik: [
+                { id: 4, name: 'Keramik Lantai & Dinding', category: 'keramik', description: 'Keramik berkualitas untuk interior dan exterior', icon: 'fas fa-border-style', color: 'from-slate-700 to-slate-900' },
+                { id: 9, name: 'Granit Tile Premium', category: 'keramik', description: 'Granit tile untuk lantai premium', icon: 'fas fa-gem', color: 'from-amber-500 to-orange-600' },
+                { id: 14, name: 'Vinyl & Parket', category: 'keramik', description: 'Lantai vinyl dan parket kayu', icon: 'fas fa-tree', color: 'from-slate-700 to-slate-900' }
+            ],
+            'car-care': [
+                { id: 5, name: 'Produk Perawatan Mobil', category: 'car-care', description: 'Chemical dan polish untuk perawatan kendaraan', icon: 'fas fa-car', color: 'from-amber-500 to-orange-600' },
+                { id: 15, name: 'Chemical & Polish', category: 'car-care', description: 'Bahan kimia untuk perawatan kendaraan', icon: 'fas fa-flask', color: 'from-slate-700 to-slate-900' },
+                { id: 16, name: 'Aksesoris Car Care', category: 'car-care', description: 'Aksesoris dan alat perawatan kendaraan', icon: 'fas fa-tools', color: 'from-amber-500 to-orange-600' }
+            ]
+        };
+        
+        // Function to render product cards
+        function renderProductCards(category) {
+            const productGrid = document.querySelector(`#${category} .grid`);
+            productGrid.innerHTML = '';
+            
+            products[category].forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'gradient-border card-hover bg-white rounded-xl shadow-md overflow-hidden';
+                productCard.innerHTML = `
+                    <div class="p-6">
+                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${product.color} flex items-center justify-center mx-auto mb-4">
+                            <i class="${product.icon} text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 text-center">${product.name}</h3>
+                        <p class="text-slate-600 text-center mb-6">${product.description}</p>
+                        <div class="text-center">
+                            <a href="#" class="text-amber-500 font-medium inline-flex items-center hover:text-amber-600 transition duration-300">
+                                Lihat Detail
+                                <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+        
+        // Initialize product tabs
+        productTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                productTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-amber-500', 'text-white');
+                    t.classList.add('bg-white', 'text-slate-700');
+                });
+                
+                // Add active class to clicked tab
+                tab.classList.add('active', 'bg-amber-500', 'text-white');
+                tab.classList.remove('bg-white', 'text-slate-700');
+                
+                // Hide all product categories
+                productCategories.forEach(category => {
+                    category.style.display = 'none';
+                    category.classList.remove('active');
+                });
+                
+                // Show selected category
+                const tabId = tab.getAttribute('data-tab');
+                const selectedCategory = document.getElementById(tabId);
+                selectedCategory.style.display = 'block';
+                selectedCategory.classList.add('active');
+                
+                // Render product cards for selected category
+                renderProductCards(tabId);
+            });
+        });
+        
+        // Initialize with 'all' category
+        renderProductCards('all');
+        
+        // Counter Animation
+        function animateCounter(elementId, finalValue, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const increment = finalValue / (duration / 16); // 60fps
+            
+            let currentValue = 0;
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= finalValue) {
+                    currentValue = finalValue;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(currentValue);
+            }, 16);
+        }
+        
+        // Trigger counter animation when section is in view
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animate counters
+                    animateCounter('yearsCounter', 15);
+                    animateCounter('projectsCounter', 500);
+                    animateCounter('brandsCounter', 50);
+                    
+                    // Stop observing after animation
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe the statistics section
+        const statsSection = document.querySelector('section.py-8.bg-gradient-to-r');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        const submitText = document.getElementById('submitText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const formMessage = document.getElementById('formMessage');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show loading state
+            submitText.textContent = 'Mengirim...';
+            loadingSpinner.classList.remove('hidden');
+            
+            // Simulate form submission (in a real implementation, this would be an API call)
+            setTimeout(() => {
+                // Show success message
+                formMessage.textContent = 'Pesan Anda telah berhasil dikirim! Kami akan menghubungi Anda segera.';
+                formMessage.className = 'mt-4 text-center text-green-600 font-medium';
+                formMessage.classList.remove('hidden');
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Reset button state
+                submitText.textContent = 'Kirim Pesan';
+                loadingSpinner.classList.add('hidden');
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+        
+        // Initialize Particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('particles-js')) {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: {
+                            value: 80,
+                            density: {
+                                enable: true,
+                                value_area: 800
+                            }
+                        },
+                        color: {
+                            value: "#f59e0b"
+                        },
+                        shape: {
+                            type: "circle"
+                        },
+                        opacity: {
+                            value: 0.5,
+                            random: true
+                        },
+                        size: {
+                            value: 3,
+                            random: true
+                        },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#f59e0b",
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: {
+                                enable: true,
+                                mode: "repulse"
+                            },
+                            onclick: {
+                                enable: true,
+                                mode: "push"
+                            }
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
